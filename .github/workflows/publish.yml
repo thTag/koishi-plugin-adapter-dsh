@@ -43,7 +43,18 @@ jobs:
           node --check lib/index.js
           node -e 'const m = require("./lib/index.js"); if (typeof m.apply !== "function") throw new Error("apply 缺失");'
 
+      - name: 已发布则跳过
+        id: check
+        run: |
+          NAME="$(node -p "require('./package.json').name")"
+          VERSION="$(node -p "require('./package.json').version")"
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "已存在 $NAME@$VERSION，跳过发布"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: 发布到 npmjs（官方源）
+        if: steps.check.outputs.skip != 'true'
         run: npm publish --provenance --access public --registry=https://registry.npmjs.org
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
