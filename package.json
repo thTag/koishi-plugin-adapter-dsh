@@ -1,0 +1,54 @@
+{
+  "name": "koishi-plugin-adapter-dsh",
+  "version": "0.1.0",
+  "description": "反向 WebSocket 适配器：让 DeepSeek Harness 驱动运行中的 Koishi 实例做插件联调（握手 / 心跳 / 日志回传）",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "PROTOCOL.md",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "koishi",
+    "koishi-plugin",
+    "koishi-adapter",
+    "cordis",
+    "plugin",
+    "adapter",
+    "deepseek-harness",
+    "dsh",
+    "websocket",
+    "devtools"
+  ],
+  "author": "叹号大帝",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/th-dd/koishi-plugin-adapter-dsh.git"
+  },
+  "bugs": {
+    "url": "https://github.com/th-dd/koishi-plugin-adapter-dsh/issues"
+  },
+  "homepage": "https://github.com/th-dd/koishi-plugin-adapter-dsh#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "peerDependencies": {
+    "koishi": "^4.18.0"
+  },
+  "devDependencies": {
+    "koishi": "4.18.11"
+  },
+  "koishi": {
+    "description": {
+      "zh": "反向 WebSocket 适配器：接受 DSH 连接，回传消息与日志，用于插件开发联调",
+      "en": "Reverse WebSocket adapter for driving a running Koishi instance from DeepSeek Harness"
+    }
+  }
+}

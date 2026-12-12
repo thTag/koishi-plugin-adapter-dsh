@@ -1,0 +1,45 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: 收集全部入口
+        run: node .github/collect-entries.cjs > entries.txt
+
+      - name: node --check
+        run: |
+          fail=0
+          while read -r f; do
+            echo "== $f"
+            node --check "$f" || fail=1
+          done < entries.txt
+          exit $fail
+
+      - name: require 冒烟
+        run: |
+          node -e '
+            const mod = require("./lib/index.js");
+            if (typeof mod.apply !== "function") throw new Error("apply 不是函数");
+            if (typeof mod.name !== "string") throw new Error("缺少插件名");
+            if (!mod.Config) throw new Error("缺少 Config schema");
+            console.log("smoke ok:", mod.name);
+          '

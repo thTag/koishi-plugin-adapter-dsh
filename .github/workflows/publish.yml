@@ -1,0 +1,49 @@
+name: publish
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write   # npm provenance
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - name: 校验 tag 与 package.json version 一致
+        run: |
+          TAG="${{ github.ref_name }}"
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "tag $TAG 与 package.json 版本 $VERSION 不一致" >&2
+            exit 1
+          fi
+          echo "tag 与版本一致：$TAG"
+
+      - run: npm ci
+
+      - name: 语法与 require 冒烟
+        run: |
+          node --check lib/index.js
+          node -e 'const m = require("./lib/index.js"); if (typeof m.apply !== "function") throw new Error("apply 缺失");'
+
+      - name: 发布到 npmjs（官方源）
+        run: npm publish --provenance --access public --registry=https://registry.npmjs.org
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -1,0 +1,16 @@
+# 依赖
+node_modules/
+
+# 临时物（自造脚本/缓存一律带 dsh 标签）
+.tmp-dsh-*/
+*.log
+
+# 编辑器/系统
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+.env
+
+# lib/ 故意不忽略：发布包含构建产物，消费者直接运行 lib/index.js
+!lib/
+!lib/**
