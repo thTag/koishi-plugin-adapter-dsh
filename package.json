@@ -1,6 +1,6 @@
 {
   "name": "koishi-plugin-adapter-dsh",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "反向 WebSocket 适配器：让 DeepSeek Harness 驱动运行中的 Koishi 实例做插件联调（握手 / 心跳 / 日志回传）",
   "main": "lib/index.js",
   "files": [
@@ -26,12 +26,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/th-dd/koishi-plugin-adapter-dsh.git"
+    "url": "git+https://github.com/thTag/koishi-plugin-adapter-dsh.git"
   },
   "bugs": {
-    "url": "https://github.com/th-dd/koishi-plugin-adapter-dsh/issues"
+    "url": "https://github.com/thTag/koishi-plugin-adapter-dsh/issues"
   },
-  "homepage": "https://github.com/th-dd/koishi-plugin-adapter-dsh#readme",
+  "homepage": "https://github.com/thTag/koishi-plugin-adapter-dsh#readme",
   "engines": {
     "node": ">=20"
   },
