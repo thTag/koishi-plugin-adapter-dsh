@@ -14,3 +14,5 @@ Thumbs.db
 # lib/ 故意不忽略：发布包含构建产物，消费者直接运行 lib/index.js
 !lib/
 !lib/**
+
+# 锁文件入库，CI 用 npm ci
